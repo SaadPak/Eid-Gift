@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,600;1,400&family=Space+Mono&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1a 100%);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat top center;
+            animation: moveStars 50s linear infinite;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        @keyframes moveStars {
+            from { background-position: 0 0; }
+            to { background-position: -10000px 5000px; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .terminal {
+            font-family: 'Space Mono', monospace;
+            color: #00d2d3;
+            font-size: 1.1rem;
+            min-height: 60px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 210, 211, 0.5);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.1rem;
+            background-color: #00d2d3;
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: none;
+        }
+
+        .glass-card.show {
+            display: block;
+        }
+
+        .glass-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .meme-img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .punchline {
+            font-size: 1.3rem;
+            color: #ff9ff3;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .greeting {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #feca57, #ff9f43);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(254, 202, 87, 0.3);
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+        }
+
+        .greeting.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <div class="terminal">
+            <span id="type-text"></span><span class="cursor"></span>
+        </div>
+
+        <div class="glass-card" id="reveal-card">
+            <img src="cat.jpg" alt="Blushing Cat" class="meme-img">
+            <div class="punchline">Oh... mera chaand to<br>screen ke us paar hai 🫵🤭❤️</div>
+            <div class="greeting" id="final-greeting">Eid Mubarak, Zahra'm ✨💞</div>
+        </div>
+    </div>
+
+    <script>
+        const typeTextElement = document.getElementById('type-text');
+        const revealCard = document.getElementById('reveal-card');
+        const finalGreeting = document.getElementById('final-greeting');
+
+        const sequence = [
+            "Initializing radar...",
+            "Looking at Sky ...",
+            "Error 404: Moon not found.",
+            "Wait... CHAAND KAHAN HEH? 👀"
+        ];
+
+        let seqIndex = 0;
+        let charIndex = 0;
+        let isTyping = false;
+
+        function typeWriter() {
+            if (seqIndex < sequence.length) {
+                let currentString = sequence[seqIndex];
+                
+                if (charIndex < currentString.length) {
+                    typeTextElement.innerHTML += currentString.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 40);
+                } else {
+                    setTimeout(() => {
+                        typeTextElement.innerHTML = "";
+                        charIndex = 0;
+                        seqIndex++;
+                        typeWriter();
+                    }, 1200);
+                }
+            } else {
+        
+                document.querySelector('.terminal').style.display = 'none';
+                
+                revealCard.classList.add('show');
+         
+                setTimeout(() => {
+                    revealCard.classList.add('animate');
+                }, 50);
+
+              
+                setTimeout(() => {
+                    finalGreeting.classList.add('show');
+                }, 1500);
+            }
+        }
+
+        setTimeout(typeWriter, 1000);
+    </script>
+</body>
+</html>
